@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Thato ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    padding:0;
+    background:black;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    color:white;
+    text-align:center;
+    touch-action: manipulation;
+}
+
+.section {
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    transition:opacity 1.5s ease;
+}
+
+.hidden { opacity:0; pointer-events:none; }
+
+img.fullscreen {
+    position:absolute;
+    max-width:95%;
+    max-height:95%;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    z-index:-1;
+    opacity:0.5;
+}
+
+#slideImage {
+    transition: opacity 1s ease;
+}
+
+#slideCaption {
+    position:absolute;
+    bottom:10%;
+    font-size:1.8rem;
+    font-weight:600;
+    opacity:0;
+    transition:opacity 2s ease;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+h1, p {
+    max-width:900px;
+    padding:20px;
+}
+
+.romantic-text {
+    font-size:1.4rem;
+    line-height:1.6;
+}
+
+button {
+    padding:12px 25px;
+    margin:15px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    background:#ff4da6;
+    color:white;
+}
+
+button:hover { 
+    transform:scale(1.1); 
+    background:#ff1a8c;
+}
+
+.rose { font-size:4rem; }
+
+.confetti {
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    border-radius:50%;
+    box-shadow:0 0 8px rgba(255,255,255,0.8);
+    animation:fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform:translateY(100vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+#tandcList.fade-out {
+    opacity:0;
+    transition:opacity 2s ease;
+}
+
+#finalMessage {
+    opacity:0;
+    transition:opacity 3s ease;
+    font-size:1.5rem;
+    line-height:1.8;
+    max-width:900px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="loveSong" loop>
+    <source src="love-me.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="thousandYears">
+    <source src="a-thousand-years.mp3" type="audio/mpeg">
+</audio>
+
+<div id="intro" class="section">
+    <img src="intro.jpeg" class="fullscreen">
+    <p class="romantic-text">
+        Little Ears, before I was captivated by your heart, I was taken by the power of your mind.
+        Your coding skills spoke to me long before anything else did, so I thought I would speak to you the same way. ❤️
+    </p>
+    <button onclick="startExperience()">Start ❤️</button>
+</div>
+
+<div id="slideshow" class="section hidden">
+    <img id="slideImage" class="fullscreen">
+    <div id="slideCaption"></div>
+</div>
+
+<div id="choice" class="section hidden">
+    <div class="rose">🌹</div>
+    <div>
+        <button onmouseover="moveButton(event)">She Loves Me Not</button>
+        <button onclick="lovePage()">She Loves Me</button>
+    </div>
+</div>
+
+<div id="lovePage" class="section hidden">
+    <img src="special.jpeg" class="fullscreen">
+    <p class="romantic-text">
+        Over the course of our fleeting lives, we come across very special people and hardly ever know it.
+        I thank God every day for having the opportunity to call you mine,
+        and I knock myself over the head every day when I take it for granted. ❤️
+    </p>
+    <button onclick="valentinePage()">Click here if you feel the same way ❤️</button>
+</div>
+
+<div id="valentine" class="section hidden">
+    <h1>Will you be my Valentine and spend Saturday with me? ❤️</h1>
+    <button onclick="finalYes()">Yes ❤️</button>
+    <button onmouseover="moveButton(event)">No</button>
+</div>
+
+<div id="final" class="section hidden">
+    <img src="final.jpeg" class="fullscreen">
+    <h1>I can't wait to see you, Little T! ❤️</h1>
+    <button onclick="showTandC()">Look here for T&Cs</button>
+
+    <ul id="tandcList" style="display:none; text-align:left; margin-top:20px; font-size:1.2rem;">
+        <li>Lots of kisses</li>
+        <li>Lots of squeezing</li>
+        <li>Lots of booty grabs</li>
+    </ul>
+
+    <p id="finalMessage">
+        To my pretty baby, I know you get anxious when I don’t always communicate or when it seems as if I’m not thinking of you.  
+        But you have been and will always be the first and foremost thing on my mind.  
+        I whisper “I love you” in my silence and murmur “I would die for you” in my sighs.  
+        And don’t think for a second that you are not cared for every moment of every day. ❤️  
+        <br><br>
+        Love, Big T
+    </p>
+</div>
+
+<script>
+const loveSong = document.getElementById("loveSong");
+const thousandYears = document.getElementById("thousandYears");
+const caption = document.getElementById("slideCaption");
+
+function startExperience(){
+    loveSong.volume = 0;
+    loveSong.play().catch(()=>{});
+    let fadeAudio=setInterval(()=>{
+        if(loveSong.volume<1){loveSong.volume+=0.05;}
+        else clearInterval(fadeAudio);
+    },200);
+
+    setTimeout(()=>{
+        document.getElementById("intro").classList.add("hidden");
+        startSlideshow();
+    },4000);
+}
+
+function startSlideshow(){
+    const slideshow=document.getElementById("slideshow");
+    slideshow.classList.remove("hidden");
+
+    const images=[
+        "slide1.jpeg","slide2.jpeg","slide3.jpeg","slide4.jpeg","slide5.jpeg",
+        "slide6.jpeg","slide7.jpeg","slide8.jpeg","slide9.jpeg","slide10.jpeg",
+        "slide11.jpeg","slide12.jpeg","slide13.jpeg","slide14.jpeg","slide15.jpeg"
+    ];
+
+    const captions={
+        "slide1.jpeg":"Classy baby",
+        "slide3.jpeg":"Sleepy baby",
+        "slide7.jpeg":"Kissy baby",
+        "slide11.jpeg":"Kissy baby again",
+        "slide13.jpeg":"Sexy baby",
+        "slide15.jpeg":"My reaction whenever I see your beautiful face."
+    };
+
+    let index=0;
+    const img=document.getElementById("slideImage");
+
+    function showSlide(i){
+        img.src=images[i];
+        img.style.opacity=1;
+        img.style.animation="none";
+        void img.offsetWidth;
+        img.style.animation="slowZoom 3s linear forwards";
+
+        if(captions[images[i]]){
+            caption.innerText=captions[images[i]];
+            caption.style.opacity="1";
+        } else {
+            caption.style.opacity="0";
+        }
+    }
+
+    showSlide(index);
+
+    let interval=setInterval(()=>{
+        img.style.opacity=0;
+        setTimeout(()=>{
+            index++;
+            if(index>=images.length){
+                clearInterval(interval);
+                slideshow.classList.add("hidden");
+                document.getElementById("choice").classList.remove("hidden");
+                return;
+            }
+            showSlide(index);
+        },500);
+    },3000);
+}
+
+function lovePage(){
+    document.getElementById("choice").classList.add("hidden");
+    document.getElementById("lovePage").classList.remove("hidden");
+}
+
+function valentinePage(){
+    document.getElementById("lovePage").classList.add("hidden");
+    document.getElementById("valentine").classList.remove("hidden");
+}
+
+function finalYes(){
+    let fadeOut=setInterval(()=>{
+        if(loveSong.volume>0){loveSong.volume-=0.05;}
+        else{clearInterval(fadeOut);loveSong.pause();}
+    },100);
+
+    thousandYears.volume=0;
+    thousandYears.play();
+    let fadeIn=setInterval(()=>{
+        if(thousandYears.volume<1){thousandYears.volume+=0.05;}
+        else clearInterval(fadeIn);
+    },100);
+
+    document.getElementById("valentine").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+    createConfetti();
+}
+
+function moveButton(event){
+    const btn=event.target;
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*(window.innerWidth-btn.offsetWidth)+"px";
+    btn.style.top=Math.random()*(window.innerHeight-btn.offsetHeight)+"px";
+}
+
+function createConfetti(){
+    for(let i=0;i<150;i++){
+        const c=document.createElement("div");
+        c.classList.add("confetti");
+        c.style.left=Math.random()*100+"vw";
+        c.style.backgroundColor=["#ff4da6","#ffffff","#ff99cc"][Math.floor(Math.random()*3)];
+        c.style.animationDuration=Math.random()*3+2+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+    }
+}
+
+function showTandC(){
+    const list=document.getElementById("tandcList");
+    const message=document.getElementById("finalMessage");
+
+    list.style.display="block";
+
+    setTimeout(()=>{
+        list.classList.add("fade-out");
+
+        setTimeout(()=>{
+            list.style.display="none";
+            message.style.opacity="1";
+        },2000);
+
+    },4000);
+}
+</script>
+
+</body>
+</html>
